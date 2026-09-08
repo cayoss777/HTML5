@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio profesional de Claudio Isaias Huancahuire Bravo - Desarrollador Web">
+    <title id="page-title">Claudio Isaias Huancahuire Bravo | Portafolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'light' || (!theme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <script>
+        (function () {
+            var lang = localStorage.getItem('lang');
+            if (lang === 'en') {
+                document.documentElement.lang = 'en';
+            }
+        })();
+    </script>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo">CH</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#inicio" class="nav-link active" data-i18n="nav.home">Inicio</a></li>
+                <li><a href="#sobre-mi" class="nav-link" data-i18n="nav.about">Sobre Mí</a></li>
+                <li><a href="#habilidades" class="nav-link" data-i18n="nav.skills">Habilidades</a></li>
+                <li><a href="#proyectos" class="nav-link" data-i18n="nav.projects">Proyectos</a></li>
+                <li><a href="#experiencia" class="nav-link" data-i18n="nav.experience">Experiencia</a></li>
+                <li><a href="#contacto" class="nav-link" data-i18n="nav.contact">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="20" height="20">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma">
+                    <svg class="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        <path d="M2 12h20"></path>
+                    </svg>
+                    <span class="lang-code" id="lang-code">EN</span>
+                </button>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Menú">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <p class="hero-greeting animate-fade-up" data-i18n="hero.greeting">Hola, soy</p>
+                <h1 class="hero-name animate-fade-up delay-1">Claudio Isaias<br><span class="highlight">Huancahuire Bravo</span></h1>
+                <p class="hero-role animate-fade-up delay-2">
+                    <span class="typewriter" id="typewriter"></span>
+                    <span class="cursor">|</span>
+                </p>
+                <div class="hero-buttons animate-fade-up delay-3">
+                    <a href="#proyectos" class="btn btn-primary">
+                        <span data-i18n="hero.ctaProjects">Ver Proyectos</span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    </a>
+                    <a href="CV-simple-Huancahuire-26.pdf" class="btn btn-primary" target="_blank">
+                        <span data-i18n="hero.ctaCV">CV</span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                    </a>
+                    <a href="#contacto" class="btn btn-outline">
+                        <span data-i18n="hero.ctaContact">Contactar</span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="hero-social animate-fade-up delay-4">
+                    <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub" class="social-link">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v2.4a6 6 0 0 1 2-2.4z"/><rect x="2" y="9" width="4" height="12" rx="1"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="mailto:claudio@example.com" aria-label="Email" class="social-link">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image animate-fade-up delay-2">
+                <div class="hero-photo-frame">
+                    <img src="claudio.jpeg" alt="Claudio Isaias Huancahuire Bravo" class="hero-photo" loading="eager">
+                </div>
+                <div class="hero-photo-deco"></div>
+                <div class="hero-tech-icons">
+                    <!-- Anillos de órbita -->
+                    <div class="orbit-ring orbit-1"></div>
+                    <div class="orbit-ring orbit-2"></div>
+                    <div class="orbit-ring orbit-3"></div>
+                    <!-- Iconos -->
+                    <div class="tech-icon t-html" title="HTML5">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M4 2l1.5 17L12 22l6.5-3L20 2H4z" fill="#E44D26"/><path d="M12 4v16.5l5.5-2.5L19.5 5H12z" fill="#F16529"/><path d="M12 4H7l.5 5.5h4.5V4zM12 12H7.5l-.3 3.5 4.8 2V12z" fill="#EBEBEB"/><path d="M12 12v4.5l4.5-2L17 12h-5zM12 4v4.5h5L16.5 4H12z" fill="#fff"/></svg>
+                    </div>
+                    <div class="tech-icon t-css" title="CSS3">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M4 2l1.5 17L12 22l6.5-3L20 2H4z" fill="#264DE4"/><path d="M12 4v16.5l5.5-2.5L19.5 5H12z" fill="#2965F1"/><path d="M12 4H7l.5 5.5h4.5V4zM12 12H7.5l-.3 3.5 4.8 2V12z" fill="#fff"/><path d="M12 12v4.5l4.5-2L17 12h-5zM12 4v4.5h5L16.5 4H12z" fill="#fff"/></svg>
+                    </div>
+                    <div class="tech-icon t-js" title="JavaScript">
+                        <svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#F7DF1E"/><text x="12" y="12.8" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#000000" text-anchor="middle">JS</text></svg>
+                    </div>
+                    <div class="tech-icon t-react" title="React">
+                        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.5" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1.5" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(120 12 12)"/></svg>
+                    </div>
+                    <div class="tech-icon t-php" title="PHP">
+                        <svg viewBox="0 0 24 24"><text x="12" y="12.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="9.5" fill="#8892BF" text-anchor="middle">php</text></svg>
+                    </div>
+                    <div class="tech-icon t-py" title="Python">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C9.8 2 8 3.8 8 6v2h4v1H7c-2.8 0-5 2.2-5 5s2.2 5 5 5h1v-3c0-2.2 1.8-4 4-4h4c2.2 0 4-1.8 4-4V6c0-2.2-1.8-4-4-4h-4zm-2 2.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z" fill="#3776AB"/><path d="M12 22c2.2 0 4-1.8 4-4v-2h-4v-1h5c2.8 0 5-2.2 5-5s-2.2-5-5-5h-1v3c0 2.2-1.8 4-4 4H8c-2.2 0-4 1.8-4 4v3c0 2.2 1.8 4 4 4h4zm2-2.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" fill="#FFD43B"/></svg>
+                    </div>
+                    <div class="tech-icon t-java" title="Java">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#F89820" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V7z"/><path d="M16 9h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M2.5 21h14"/><path d="M8 3v2M12 3v2"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator animate-fade-up delay-4">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span data-i18n="hero.scroll">Scroll</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="sobre-mi">
+            <div class="container">
+                <h2 class="section-title" data-i18n="about.title">Sobre Mí</h2>
+                <div class="about-grid">
+                    <div class="about-image">
+                        <div class="avatar-placeholder">
+                            <span>CI</span>
+                        </div>
+                        <div class="about-decoration"></div>
+                    </div>
+                    <div class="about-text">
+                        <p data-i18n="about.p1">Soy un desarrollador web apasionado por crear soluciones digitales innovadoras. Con experiencia en tecnologías frontend y backend, me enfoco en construir aplicaciones web modernas, responsivas y de alto rendimiento.</p>
+                        <p data-i18n="about.p2">Mi objetivo es combinar diseño atractivo con funcionalidad robusta para ofrecer la mejor experiencia de usuario. Siempre estoy aprendiendo nuevas tecnologías y mejores prácticas del desarrollo de software.</p>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <span class="stat-number" data-count="10">0</span>+
+                                <span class="stat-label" data-i18n="about.statProjects">Proyectos</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" data-count="3">0</span>+
+                                <span class="stat-label" data-i18n="about.statYears">Años exp.</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" data-count="5">0</span>+
+                                <span class="stat-label" data-i18n="about.statTech">Tecnologías</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="habilidades">
+            <div class="container">
+                <h2 class="section-title" data-i18n="skills.title">Habilidades</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.frontend">Frontend</h3>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>HTML5</span><span>90%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>CSS3</span><span>85%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>JavaScript</span><span>80%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>React</span><span>75%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="75"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.backend">Backend</h3>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Node.js</span><span>75%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="75"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Python</span><span>70%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="70"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>PHP</span><span>65%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="65"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>MySQL</span><span>70%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="70"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3 data-i18n="skills.tools">Herramientas</h3>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Git / GitHub</span><span>80%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>VS Code</span><span>90%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Docker</span><span>55%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="55"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Figma</span><span>60%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="60"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="proyectos">
+            <div class="container">
+                <h2 class="section-title" data-i18n="projects.title">Proyectos</h2>
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filters.all">Todos</button>
+                    <button class="filter-btn" data-filter="web" data-i18n="filters.web">Web</button>
+                    <button class="filter-btn" data-filter="app" data-i18n="filters.app">App</button>
+                    <button class="filter-btn" data-filter="ia" data-i18n="filters.ia">IA</button>
+                </div>
+                <div class="projects-grid">
+                    <article class="project-card" data-category="web">
+                        <div class="project-image">
+                            <div class="project-placeholder" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                                <span>E-Commerce</span>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><span data-i18n="projects.demoLabel">Demo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+                                <a href="#" class="project-link"><span data-i18n="projects.codeLabel">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.p1.title">Plataforma E-Commerce</h3>
+                            <p data-i18n="projects.p1.desc">Tienda online con carrito de compras, pasarela de pagos y panel de administración.</p>
+                            <div class="project-tags">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Node.js</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="app">
+                        <div class="project-image">
+                            <div class="project-placeholder" style="background: linear-gradient(135deg, #f093fb, #ec4d62);">
+                                <span>Task App</span>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><span data-i18n="projects.demoLabel">Demo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+                                <a href="#" class="project-link"><span data-i18n="projects.codeLabel">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.p2.title">Gestor de Tareas</h3>
+                            <p data-i18n="projects.p2.desc">Aplicación de productividad con autenticación, categorías y recordatorios.</p>
+                            <div class="project-tags">
+                                <span>React</span><span>CSS3</span><span>Firebase</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="ia">
+                        <div class="project-image">
+                            <div class="project-placeholder" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                <span>ChatBot IA</span>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><span data-i18n="projects.demoLabel">Demo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+                                <a href="#" class="project-link"><span data-i18n="projects.codeLabel">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.p3.title">ChatBot con IA</h3>
+                            <p data-i18n="projects.p3.desc">Asistente virtual inteligente con procesamiento de lenguaje natural.</p>
+                            <div class="project-tags">
+                                <span>Python</span><span>Flask</span><span>API</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="web">
+                        <div class="project-image">
+                            <div class="project-placeholder" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                                <span>Dashboard</span>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><span data-i18n="projects.demoLabel">Demo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+                                <a href="#" class="project-link"><span data-i18n="projects.codeLabel">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.p4.title">Dashboard Analytics</h3>
+                            <p data-i18n="projects.p4.desc">Panel de control con gráficas interactivas y reportes en tiempo real.</p>
+                            <div class="project-tags">
+                                <span>Vue.js</span><span>Chart.js</span><span>MySQL</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="app">
+                        <div class="project-image">
+                            <div class="project-placeholder" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                                <span>Blog</span>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><span data-i18n="projects.demoLabel">Demo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+                                <a href="#" class="project-link"><span data-i18n="projects.codeLabel">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.p5.title">Blog Personal CMS</h3>
+                            <p data-i18n="projects.p5.desc">Sistema de gestión de contenido con editor Markdown y SEO optimizado.</p>
+                            <div class="project-tags">
+                                <span>PHP</span><span>MySQL</span><span>CSS3</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-category="ia">
+                        <div class="project-image">
+                            <div class="project-placeholder" style="background: linear-gradient(135deg, #c3cfe2, #f5f7fa);">
+                                <span>Predicción</span>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link"><span data-i18n="projects.demoLabel">Demo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>
+                                <a href="#" class="project-link"><span data-i18n="projects.codeLabel">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 data-i18n="projects.p6.title">Sistema de Predicción</h3>
+                            <p data-i18n="projects.p6.desc">Modelo de machine learning para predicción de datos con visualización.</p>
+                            <div class="project-tags">
+                                <span>Python</span><span>TensorFlow</span><span>D3.js</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="experiencia">
+            <div class="container">
+                <h2 class="section-title" data-i18n="exp.title">Experiencia</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2025 - Presente</span>
+                            <h3 data-i18n="exp.t1.title">Desarrollador Web Full Stack</h3>
+                            <h4 data-i18n="exp.t1.role">Proyectos Independientes</h4>
+                            <p data-i18n="exp.t1.desc">Desarrollo de aplicaciones web completas utilizando tecnologías modernas como React, Node.js y bases de datos NoSQL.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2024 - 2025</span>
+                            <h3 data-i18n="exp.t2.title">Desarrollador Frontend</h3>
+                            <h4 data-i18n="exp.t2.role">Freelance</h4>
+                            <p data-i18n="exp.t2.desc">Creación de interfaces de usuario responsivas y accesibles para diversos clientes, implementando buenas prácticas de desarrollo.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">2023 - 2024</span>
+                            <h3 data-i18n="exp.t3.title">Estudiante de Ingeniería de Sistemas</h3>
+                            <h4 data-i18n="exp.t3.role">Universidad Nacional</h4>
+                            <p data-i18n="exp.t3.desc">Formación en fundamentos de programación, estructuras de datos, bases de datos y desarrollo de software.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contacto">
+            <div class="container">
+                <h2 class="section-title" data-i18n="contact.title">Contacto</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <p class="contact-description" data-i18n="contact.description">¿Tienes un proyecto en mente o quieres trabajar juntos? ¡No dudes en contactarme!</p>
+                        <div class="contact-items">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                                </div>
+                                <div>
+                                    <span data-i18n="contact.email">Email</span>
+                                    <a href="mailto:claudio.huancahuire@email.com">claudio.huancahuire@email.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <span data-i18n="contact.location">Ubicación</span>
+                                    <p>Chincha, Perú</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" required placeholder=" ">
+                            <label for="name" data-i18n="contact.formName">Nombre</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" required placeholder=" ">
+                            <label for="email" data-i18n="contact.formEmail">Email</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" required placeholder=" ">
+                            <label for="subject" data-i18n="contact.formSubject">Asunto</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+                            <label for="message" data-i18n="contact.formMessage">Mensaje</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span data-i18n="contact.submit">Enviar Mensaje</span>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                        </button>
+                        <div class="form-status" id="form-status"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Claudio Isaias Huancahuire Bravo. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+                <p class="footer-tech" data-i18n="footer.tech">Creado con <span class="heart">&#10084;</span> usando HTML5, CSS3 y JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
